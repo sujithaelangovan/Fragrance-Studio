@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Fragrance Studio</title>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--black: #181818;
+			--gold: #d4af37;
+			--white: #fff;
+			--pastel-pink: #f8e1e7;
+			--pastel-blue: #e3eafc;
+			--font-title: 'Playfair Display', serif;
+			--font-body: 'Montserrat', sans-serif;
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body {
+			font-family: var(--font-body);
+			background: var(--white);
+			color: var(--black);
+			min-height: 100vh;
+		}
+		header {
+			background: var(--black);
+			color: var(--gold);
+			padding: 1.5rem 0 0.5rem 0;
+			text-align: center;
+			letter-spacing: 2px;
+		}
+		nav {
+			margin-top: 1rem;
+		}
+		nav a {
+			color: var(--gold);
+			text-decoration: none;
+			margin: 0 1.5rem;
+			font-weight: 600;
+			font-size: 1.1rem;
+			transition: color 0.2s;
+		}
+		nav a:hover, nav a.active {
+			color: var(--white);
+		}
+		.hero {
+			background: linear-gradient(120deg, var(--pastel-pink) 60%, var(--pastel-blue) 100%);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 4rem 1rem 3rem 1rem;
+			position: relative;
+			overflow: hidden;
+		}
+		.hero img {
+			width: 320px;
+			max-width: 90vw;
+			border-radius: 2rem;
+			box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+			margin-bottom: 2rem;
+			animation: fadeIn 1.2s;
+		}
+		.hero h1 {
+			font-family: var(--font-title);
+			font-size: 2.8rem;
+			color: var(--black);
+			margin-bottom: 1rem;
+			letter-spacing: 1px;
+			text-shadow: 0 2px 8px #fff8;
+		}
+		.hero p {
+			font-size: 1.3rem;
+			color: var(--black);
+			margin-bottom: 2rem;
+		}
+		.cta-btn {
+			background: var(--gold);
+			color: var(--black);
+			border: none;
+			padding: 1rem 2.5rem;
+			font-size: 1.2rem;
+			border-radius: 2rem;
+			font-weight: 600;
+			cursor: pointer;
+			box-shadow: 0 4px 16px rgba(212,175,55,0.12);
+			transition: background 0.2s, color 0.2s, transform 0.2s;
+		}
+		.cta-btn:hover {
+			background: var(--black);
+			color: var(--gold);
+			transform: translateY(-2px) scale(1.04);
+		}
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 2rem 1rem;
+		}
+		.section-title {
+			font-family: var(--font-title);
+			font-size: 2rem;
+			color: var(--gold);
+			margin-bottom: 1.5rem;
+			text-align: center;
+		}
+		.search-filter-bar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1rem;
+			justify-content: center;
+			margin-bottom: 2rem;
+		}
+		.search-filter-bar input[type="text"] {
+			padding: 0.7rem 1.2rem;
+			border-radius: 2rem;
+			border: 1px solid #ddd;
+			font-size: 1rem;
+			min-width: 220px;
+		}
+		.filter-group {
+			display: flex;
+			gap: 0.7rem;
+			align-items: center;
+		}
+		.filter-group label {
+			font-size: 1rem;
+			color: var(--black);
+		}
+		.filter-group select {
+			padding: 0.5rem 1rem;
+			border-radius: 2rem;
+			border: 1px solid #ddd;
+			font-size: 1rem;
+		}
+		.product-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 2rem;
+		}
+		.product-card {
+			background: var(--white);
+			border-radius: 1.5rem;
+			box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+			padding: 1.5rem 1rem 1.2rem 1rem;
+			text-align: center;
+			transition: box-shadow 0.2s, transform 0.2s;
+			position: relative;
+		}
+		.product-card:hover {
+			box-shadow: 0 8px 32px rgba(212,175,55,0.18);
+			transform: translateY(-4px) scale(1.03);
+		}
+		.product-card img {
+			width: 120px;
+			height: 160px;
+			object-fit: cover;
+			border-radius: 1rem;
+			margin-bottom: 1rem;
+			background: var(--pastel-pink);
+		}
+		.product-card h3 {
+			font-family: var(--font-title);
+			font-size: 1.1rem;
+			margin-bottom: 0.5rem;
+		}
+		.product-card .price {
+			color: var(--gold);
+			font-weight: 600;
+			margin-bottom: 1rem;
+		}
+		.add-cart-btn {
+			background: var(--black);
+			color: var(--gold);
+			border: none;
+			padding: 0.6rem 1.5rem;
+			border-radius: 2rem;
+			font-size: 1rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background 0.2s, color 0.2s, transform 0.2s;
+		}
+		.add-cart-btn:hover {
+			background: var(--gold);
+			color: var(--black);
+			transform: scale(1.05);
+		}
+		.collections, .bestsellers, .newarrivals, .reviews {
+			margin-bottom: 3rem;
+		}
+		.reviews-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 1.5rem;
+		}
+		.review-card {
+			background: var(--pastel-blue);
+			border-radius: 1.2rem;
+			padding: 1.2rem 1rem;
+			color: var(--black);
+			box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+			font-size: 1rem;
+			position: relative;
+			min-height: 120px;
+		}
+		.review-card .author {
+			font-weight: 600;
+			color: var(--gold);
+			margin-top: 0.7rem;
+			font-size: 0.98rem;
+		}
+		footer {
+			background: var(--black);
+			color: var(--gold);
+			text-align: center;
+			padding: 1.5rem 0 1rem 0;
+			font-size: 1rem;
+			letter-spacing: 1px;
+		}
+		/* Page sections (SPA) */
+		.spa-section { display: none; }
+		.spa-section.active { display: block; animation: fadeIn 0.7s; }
+		/* Animations */
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(30px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		/* Responsive */
+		@media (max-width: 700px) {
+			.hero h1 { font-size: 2rem; }
+			.container { padding: 1rem 0.2rem; }
+			.product-card img { width: 90px; height: 120px; }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<h1>FRAGRANCE STUDIO</h1>
+		<nav>
+			<a href="#home" class="active" onclick="showSection('home', event)">Home</a>
+			<a href="#about" onclick="showSection('about', event)">About Us</a>
+			<a href="#blog" onclick="showSection('blog', event)">Blog</a>
+			<a href="#contact" onclick="showSection('contact', event)">Contact</a>
+		</nav>
+	</header>
+	<main>
+		<!-- Home Section -->
+		<section id="home" class="spa-section active">
+			<div class="hero">
+				<img src="https://www.shutterstock.com/shutterstock/videos/1097762279/thumb/1.jpg?ip=x480" alt="Perfume Bottle" />
+				<h1>Discover Your Signature Scent</h1>
+				<p>Experience the art of fragrance with our curated collection of luxurious perfumes.</p>
+				<button class="cta-btn" onclick="scrollToShop()">Shop Now</button>
+			</div>
+			<div class="container">
+				<div class="collections">
+					<div class="section-title">Featured Collections</div>
+					<div class="product-grid" id="collections-grid"></div>
+				</div>
+				<div class="bestsellers">
+					<div class="section-title">Best Sellers</div>
+					<div class="product-grid" id="bestsellers-grid"></div>
+				</div>
+				<div class="newarrivals">
+					<div class="section-title">New Arrivals</div>
+					<div class="product-grid" id="newarrivals-grid"></div>
+				</div>
+				<div class="section-title" id="shop">Shop All Perfumes</div>
+				<div class="search-filter-bar">
+					<input type="text" id="searchInput" placeholder="Search perfumes..." oninput="renderProducts()" />
+					<div class="filter-group">
+						<label for="fragranceType">Fragrance Type:</label>
+						<select id="fragranceType" onchange="renderProducts()">
+							<option value="">All</option>
+							<option value="floral">Floral</option>
+							<option value="woody">Woody</option>
+							<option value="oriental">Oriental</option>
+							<option value="fresh">Fresh</option>
+						</select>
+					</div>
+				</div>
+				<div class="product-grid" id="product-grid"></div>
+				<div class="reviews">
+					<div class="section-title">Customer Reviews</div>
+					<div class="reviews-grid" id="reviews-grid"></div>
+				</div>
+			</div>
+		</section>
+		<!-- About Section -->
+		<section id="about" class="spa-section">
+			<div class="container">
+				<div class="section-title">About Us</div>
+				<p style="max-width:700px;margin:0 auto 2rem auto;text-align:center;font-size:1.15rem;">At Fragrance Studio, we believe fragrance is an expression of individuality and elegance. Our story began with a passion for the world’s finest scents, curated from master perfumers around the globe. Each bottle is a work of art, crafted to evoke emotion and create lasting memories. Discover the essence of luxury, sophistication, and timeless beauty with us.</p>
+				<img src="https://cdn.shopify.com/s/files/1/0511/1228/0236/files/Gardenia_photo_resize-03_600x600.png?v=1663835065" alt="About Us" style="width:100%;max-width:500px;display:block;margin:0 auto;border-radius:1.5rem;box-shadow:0 4px 24px rgba(0,0,0,0.10);" />
+			</div>
+		</section>
+		<!-- Blog Section -->
+		<section id="blog" class="spa-section">
+			<div class="container">
+				<div class="section-title">Our Blog</div>
+				<div style="max-width:700px;margin:0 auto 2rem auto;text-align:center;font-size:1.1rem;">Explore the world of fragrance, tips for choosing your scent, and stories behind our collections.</div>
+				<div id="blog-posts">
+					<div style="background:var(--pastel-pink);padding:1.2rem 1rem;border-radius:1.2rem;margin-bottom:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+						<h3 style="font-family:var(--font-title);color:var(--gold);margin-bottom:0.5rem;">The Art of Layering Scents</h3>
+						<div style="color:var(--black);font-size:1rem;">Discover how to create a unique fragrance signature by layering different perfumes and notes for a truly personal scent experience.</div>
+					</div>
+					<div style="background:var(--pastel-blue);padding:1.2rem 1rem;border-radius:1.2rem;margin-bottom:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+						<h3 style="font-family:var(--font-title);color:var(--gold);margin-bottom:0.5rem;">Behind the Bottle: Our Craft</h3>
+						<div style="color:var(--black);font-size:1rem;">Go behind the scenes with our master perfumers and learn about the artistry and inspiration behind our most beloved fragrances.</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Contact Section -->
+		<section id="contact" class="spa-section">
+			<div class="container">
+				<div class="section-title">Contact Us</div>
+				<form style="max-width:500px;margin:0 auto;text-align:center;">
+					<input type="text" placeholder="Your Name" required style="width:100%;margin-bottom:1rem;padding:0.7rem 1rem;border-radius:2rem;border:1px solid #ddd;font-size:1rem;" />
+					<input type="email" placeholder="Your Email" required style="width:100%;margin-bottom:1rem;padding:0.7rem 1rem;border-radius:2rem;border:1px solid #ddd;font-size:1rem;" />
+					<textarea placeholder="Your Message" required style="width:100%;margin-bottom:1rem;padding:0.7rem 1rem;border-radius:1.2rem;border:1px solid #ddd;font-size:1rem;min-height:100px;"></textarea>
+					<button type="submit" class="cta-btn">Send Message</button>
+				</form>
+			</div>
+		</section>
+	</main>
+	<footer>
+		&copy; 2025 Fragrance Studio &mdash; Crafted with elegance
+	</footer>
+	<script>
+		// SPA Navigation
+		function showSection(section, e) {
+			if (e) e.preventDefault();
+			document.querySelectorAll('.spa-section').forEach(s => s.classList.remove('active'));
+			document.getElementById(section).classList.add('active');
+			document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+			document.querySelectorAll('nav a').forEach(a => {
+				if (a.getAttribute('href') === '#' + section) a.classList.add('active');
+			});
+			window.scrollTo({top:0, behavior:'smooth'});
+		}
+		// Scroll to Shop
+		function scrollToShop() {
+			showSection('home');
+			setTimeout(() => {
+				document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+			}, 200);
+		}
+		// Demo Data
+		const products = [
+			{id:1, name:'Luxury Perfumes', price:120, img:'https://cdn.shopify.com/s/files/1/0511/1228/0236/files/Gardenia_photo_resize-03_600x600.png?v=1663835065', type:'floral', featured:true, bestseller:true, new:false},
+			{id:2, name:'Niche Perfumes', price:150, img:'https://thumbs.dreamstime.com/b/kirov-march-nishane-hacivat-niche-luxury-perfumery-boutique-perfume-fragrance-glass-vial-standing-podium-made-luxury-368683976.jpg', type:'woody', featured:true, bestseller:true, new:true},
+			{id:3, name:'Designer Perfumes', price:135, img:'https://i.pinimg.com/736x/db/dd/46/dbdd46a0417f9aebdcdab55d9dfd2f5b.jpg', type:'oriental', featured:true, bestseller:false, new:true},
+			{id:4, name:'Special Occasions', price:110, img:'https://cdn.prod.website-files.com/61c44817190504d47e91cbc4/68bfd19fdd603935cadf6d5d_66bc7b27e82cf406d42d4b0b_image-2-the-best-fragrances-for-special-occasions-66bb623928964.webp', type:'fresh', featured:false, bestseller:true, new:false},
+			{id:5, name:'Organic Perfumes', price:160, img:'https://png.pngtree.com/thumb_back/fh260/background/20231005/pngtree-d-rendering-of-a-nature-scene-with-a-glamorous-perfume-bottle-image_13523525.png', type:'oriental', featured:true, bestseller:false, new:false},
+			{id:6, name:'Cruelty-Free and Vegan', price:125, img:'https://www.worldofvegan.com/wp-content/uploads/2023/03/pacifica-dream-moon-cruelty-free-perfume.jpg', type:'floral', featured:false, bestseller:false, new:true},
+			{id:7, name:'Essential Oil-Based Perfumes', price:140, img:'https://ogden_images.s3.amazonaws.com/www.motherearthnews.com/images/1985/01/23140254/AdobeStock_417503886.jpeg', type:'woody', featured:false, bestseller:true, new:false},
+			{id:8, name:'Personalized Perfumes', price:105, img:'https://i.etsystatic.com/27392532/r/il/f07bac/3003764026/il_570xN.3003764026_70fq.jpg', type:'fresh', featured:false, bestseller:false, new:true},
+		];
+		const reviews = [
+			{author:'Riya.', text:'Absolutely divine! The scent lasts all day and feels so luxurious.'},
+			{author:'Zara.', text:'A truly unique fragrance collection. I always get compliments.'},
+			{author:'Hina.', text:'Fast delivery and beautiful packaging. Will buy again!'},
+			{author:'Dessi.', text:'The best perfume shop I have ever experienced.'},
+		];
+		// Render Functions
+		function renderProducts() {
+			const grid = document.getElementById('product-grid');
+			const search = document.getElementById('searchInput').value.toLowerCase();
+			const type = document.getElementById('fragranceType').value;
+			let filtered = products.filter(p =>
+				(!type || p.type === type) &&
+				(!search || p.name.toLowerCase().includes(search))
+			);
+			grid.innerHTML = filtered.length ? filtered.map(productCard).join('') : '<div style="grid-column:1/-1;text-align:center;color:#888;">No products found.</div>';
+		}
+		function productCard(p) {
+			return `<div class="product-card">
+				<img src="${p.img}" alt="${p.name}" />
+				<h3>${p.name}</h3>
+				<div class="price">&#8377; ${p.price}</div>
+				<button class="add-cart-btn" onclick="addToCart('${p.name}')">Add to Cart</button>
+			</div>`;
+		}
+		function renderCollections() {
+			const grid = document.getElementById('collections-grid');
+			grid.innerHTML = products.filter(p=>p.featured).map(productCard).join('');
+		}
+		function renderBestsellers() {
+			const grid = document.getElementById('bestsellers-grid');
+			grid.innerHTML = products.filter(p=>p.bestseller).map(productCard).join('');
+		}
+		function renderNewArrivals() {
+			const grid = document.getElementById('newarrivals-grid');
+			grid.innerHTML = products.filter(p=>p.new).map(productCard).join('');
+		}
+		function renderReviews() {
+			const grid = document.getElementById('reviews-grid');
+			grid.innerHTML = reviews.map(r => `<div class='review-card'>${r.text}<div class='author'>- ${r.author}</div></div>`).join('');
+		}
+		function addToCart(name) {
+			alert(`'${name}' has been added to your cart!`);
+		}
+		// Initial Render
+		renderProducts();
+		renderCollections();
+		renderBestsellers();
+		renderNewArrivals();
+		renderReviews();
+	</script>
+</body>
+</html>
